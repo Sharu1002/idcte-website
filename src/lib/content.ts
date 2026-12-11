@@ -227,7 +227,22 @@ export function getBlogPostBySlug(
   slug: string,
   locale: Locale = "en"
 ): BlogPost | undefined {
-  return getAllBlogPosts(locale).find((p) => p.slug === slug);
+  const target = normalizeSlug(slug);
+  return getAllBlogPosts(locale).find((p) => normalizeSlug(p.slug) === target);
+}
+
+// The CMS names post files after their titles, so a slug can hold curly
+// quotes, dashes, emoji or Tamil letters. The URL may reach us percent-encoded,
+// and the same letters can be stored composed or decomposed (Tamil vowel signs
+// such as ொ have both forms), so compare decoded NFC text on both sides.
+function normalizeSlug(slug: string): string {
+  let decoded = slug;
+  try {
+    decoded = decodeURIComponent(slug);
+  } catch {
+    // A stray "%" that isn't an escape: use the slug as it is.
+  }
+  return decoded.normalize("NFC");
 }
 
 export type LearnMoreTopic = {
