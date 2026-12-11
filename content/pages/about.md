@@ -16,11 +16,7 @@ International Diplomatic Council of Tamil Eelam, also known as IDCTE, is a human
 
 ## What We Do
 
-**We advocate.** We brief Members of Parliament, MEPs, foreign ministries and international bodies on the situation facing Eelam Tamils, and we press them to act.
-
-**We document.** We gather evidence on land grabs, Sinhalization, militarization and the destruction of Tamil memorial sites, and turn it into briefings policymakers can use.
-
-**We educate.** We mobilize young Eelam Tamils to become more aware of our struggle, and we reach non-Tamil audiences who have never heard our history.
+We advocate, document and educate. We brief Members of Parliament, MEPs, foreign ministries and international bodies on the situation facing Eelam Tamils, and press them to act. We gather evidence on land grabs, Sinhalization, militarization and the destruction of Tamil memorial sites, and turn it into briefings policymakers can use. And we mobilize young Eelam Tamils to become more aware of our struggle, while reaching non-Tamil audiences who have never heard our history.
 
 ## Our Mission
 
