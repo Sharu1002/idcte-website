@@ -52,15 +52,21 @@ export default async function BlogPostPage({
       )}
 
       {post.image && (
-        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden bg-slate-100">
-          <Image
-            src={post.image}
-            alt=""
-            fill
-            sizes="(min-width: 640px) 768px, 100vw"
-            className="photo-mono object-cover"
-          />
-        </div>
+        // Shown whole at its own shape, not cropped to a fixed frame: main
+        // images are often event posters with text right up to the edges.
+        // width/height only reserve space until the file loads; with height
+        // auto in CSS the image's real proportions take over. A tall portrait
+        // poster is capped at 80vh and scaled down whole (object-contain).
+        <Image
+          src={post.image}
+          alt=""
+          width={1600}
+          height={900}
+          sizes="(min-width: 640px) 768px, 100vw"
+          loading="eager"
+          style={{ width: "100%", height: "auto" }}
+          className="photo-mono mt-8 block max-h-[80vh] object-contain"
+        />
       )}
 
       {post.photos.length > 0 && (
