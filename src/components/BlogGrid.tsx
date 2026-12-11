@@ -10,7 +10,8 @@ export type BlogGridPost = {
   slug: string;
   title: string;
   published: string;
-  image: string;
+  /** Optional: a post without a main image gets a text-only card. */
+  image?: string;
   summary?: string;
   pressRelease: boolean;
 };
@@ -65,30 +66,32 @@ export default function BlogGrid({
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((post) => (
           <article key={post.slug} className="group flex flex-col">
-            <Link
-              href={`/blog/${post.slug}`}
-              tabIndex={-1}
-              aria-hidden
-              className="relative block aspect-[4/3] overflow-hidden bg-neutral-200"
-            >
-              {/* Images are a mix of photos and event posters, so each is shown
-                  whole (object-contain) and a blurred copy of itself fills
-                  whatever the frame has left over. */}
-              <Image
-                src={post.image}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="scale-110 object-cover opacity-80 blur-2xl"
-              />
-              <Image
-                src={post.image}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-            </Link>
+            {post.image && (
+              <Link
+                href={`/blog/${post.slug}`}
+                tabIndex={-1}
+                aria-hidden
+                className="relative block aspect-[4/3] overflow-hidden bg-neutral-200"
+              >
+                {/* Images are a mix of photos and event posters, so each is shown
+                    whole (object-contain) and a blurred copy of itself fills
+                    whatever the frame has left over. */}
+                <Image
+                  src={post.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="scale-110 object-cover opacity-80 blur-2xl"
+                />
+                <Image
+                  src={post.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </Link>
+            )}
 
             {/* Neutral grey panel with the site's navy for text, so the
                 photographs carry the colour. */}

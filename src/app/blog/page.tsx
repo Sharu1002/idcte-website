@@ -46,8 +46,7 @@ export default async function BlogPage() {
                 title: post.title,
                 published: formatPostDate(post.date, locale),
                 summary: post.summary,
-                image:
-                  post.image ?? "/images/photos/IDCTE-speaking-at-conference.jpg",
+                image: post.image,
                 pressRelease: post.pressRelease,
               }))}
             />
