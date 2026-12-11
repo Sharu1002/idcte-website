@@ -45,6 +45,7 @@ export default async function BlogPage() {
                 slug: post.slug,
                 title: post.title,
                 published: formatPostDate(post.date, locale),
+                summary: post.summary,
                 image:
                   post.image ?? "/images/photos/IDCTE-speaking-at-conference.jpg",
                 pressRelease: post.pressRelease,
