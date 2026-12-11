@@ -14,13 +14,9 @@ whyWeExist: Justice for the Tamil people has been delayed for more than seven
 
 International Diplomatic Council of Tamil Eelam, also known as IDCTE, is a human rights organization registered in Copenhagen, Denmark, since August 2021. IDCTE was founded by a group of new-generation Eelam Tamil youths from Nordic and other European countries who were simply frustrated by the delayed justice for the people of Tamil Eelam.
 
-## What We Do
-
-We advocate, document and educate. We brief Members of Parliament, MEPs, foreign ministries and international bodies on the situation facing Eelam Tamils, and press them to act. We gather evidence on land grabs, Sinhalization, militarization and the destruction of Tamil memorial sites, and turn it into briefings policymakers can use. And we mobilize young Eelam Tamils to become more aware of our struggle, while reaching non-Tamil audiences who have never heard our history.
-
 ## Our Mission
 
-IDCTE builds international pressure for justice for Eelam Tamils. We advocate for accountability and justice for Eelam Tamils by engaging with parliaments, governments and international institutions like the UN and EU. We also train and mobilize the next generation of Eelam Tamil youth to carry our cause forward.
+To make justice for Eelam Tamils impossible for the world to ignore, and to raise a generation of Eelam Tamils ready to carry that fight forward.
 
 ## Our Vision
 
@@ -31,6 +27,10 @@ A future in which the Tamil genocide is recognized, those responsible are held t
 1. **Recognition:** international recognition of the Tamil genocide.
 2. **Accountability:** those responsible held to account through independent international mechanisms.
 3. **Self-determination:** a political solution that meets the aspirations of the Tamil nation, grounded in our right to self-determination in Tamil Eelam.
+
+## What We Do
+
+We advocate, document and educate. We brief Members of Parliament, MEPs, foreign ministries and international bodies on the situation facing Eelam Tamils, and press them to act. We gather evidence on land grabs, Sinhalization, militarization and the destruction of Tamil memorial sites, and turn it into briefings policymakers can use. And we mobilize young Eelam Tamils to become more aware of our struggle, while reaching non-Tamil audiences who have never heard our history.
 
 ## What We Are Fighting For
 
