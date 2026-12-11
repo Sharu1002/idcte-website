@@ -10,9 +10,8 @@ summary: >
   own homeland, preserve its language and culture, and determine its own
   political future.
 pressRelease: true
-photos:
-  - src: /images/uploads/1.png
-    caption: STATEMENT
+image: /images/uploads/1.png
+photos: []
 documents: []
 ---
 Today, Eelam Tamils in Tamil Eelam and across the world gather to mark Maaveerar Naal. IDCTE joins the families of the fallen and the wider Eelam Tamil nation in paying tribute to fallen cadres. They fought and gave their lives so that the Eelam Tamil nation could live freely and with dignity in its own homeland, preserve its language and culture, and determine its own political future.
