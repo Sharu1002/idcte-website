@@ -1,7 +1,7 @@
 ---
 lang: en
 title: IDCTE speaks at Tamil Youth Conference in Germany
-date: 2025-11-03
+date: 2024-10-10
 summary: IDCTE took part in the two day Tamil Youth Conference in Germany
   organised by Tamil Youth Organisation (TYO).
 image: /images/photos/IDCTE-speaking-at-conference.jpg
