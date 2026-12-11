@@ -1,7 +1,7 @@
 ---
 lang: en
-title: "Diaspora Advocacy: From Copenhagen to Geneva"
-date: 2025-05-15
+title: Advocacy meetings in Vienna
+date: 2024-05-15
 summary: Last week IDCTE attended several meetings in Vienna 🇦🇹 with MP
   Stephanie Krisper and MP and Spokesperson for Foreign Affairs Committee of
   Austrian Parliament Petra Bayr, ,Foreign Policy Advisors and with the Austrian
