@@ -2,7 +2,7 @@ import Hero from "@/components/Hero";
 import SectionHeading from "@/components/SectionHeading";
 import StatStrip from "@/components/StatStrip";
 import PillarFeatures from "@/components/PillarFeatures";
-import GalleryStaggerGrid from "@/components/GalleryStaggerGrid";
+import MeetingsMosaic from "@/components/MeetingsMosaic";
 import Button from "@/components/Button";
 import { getPage, getPillars, getGalleryPhotos } from "@/lib/content";
 import { getLocale } from "@/lib/locale-server";
@@ -12,7 +12,7 @@ export default async function HomePage() {
   const locale = await getLocale();
   const page = getPage("home", locale);
   const pillars = getPillars(locale);
-  const galleryPreview = getGalleryPhotos(locale).slice(0, 6);
+  const galleryPhotos = getGalleryPhotos(locale);
 
   return (
     <>
@@ -66,27 +66,23 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* The gallery beside this runs taller than the viewport, so the
-              text sticks rather than floating in the middle of a tall column
-              with dead space above and below it. */}
-          <div className="lg:sticky lg:top-32">
+      <section className="border-t border-brand-900/10 bg-brand-50/40 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               eyebrow={t(locale, "on_the_ground")}
               title={t(locale, "our_advocacy_in_field")}
               align="left"
             />
-            <p className="mt-6 text-lg leading-relaxed text-slate-600">
-              {t(locale, "advocacy_field_intro")}
-            </p>
-            <div className="mt-8">
+            <div className="lg:shrink-0">
               <Button href="/gallery" variant="outline">
                 {t(locale, "view_full_gallery")}
               </Button>
             </div>
           </div>
-          <GalleryStaggerGrid photos={galleryPreview} />
+          <div className="mt-12">
+            <MeetingsMosaic photos={galleryPhotos} locale={locale} />
+          </div>
         </div>
       </section>
 

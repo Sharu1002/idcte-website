@@ -19,7 +19,7 @@ const DEFAULT_FOCUS = "center 42%";
 
 export default function PhotoGrid({ photos }: { photos: GridPhoto[] }) {
   return (
-    <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {photos.map((photo) => (
         <figure key={photo.src}>
           <div className="relative aspect-[3/2] overflow-hidden bg-slate-100">
@@ -32,9 +32,6 @@ export default function PhotoGrid({ photos }: { photos: GridPhoto[] }) {
               className="object-cover transition-transform duration-500 hover:scale-[1.03]"
             />
           </div>
-          <figcaption className="mt-3 text-sm leading-relaxed text-slate-600">
-            {photo.caption}
-          </figcaption>
         </figure>
       ))}
     </div>
