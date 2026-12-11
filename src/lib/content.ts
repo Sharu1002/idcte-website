@@ -152,6 +152,11 @@ export type PostPhoto = {
   caption?: string;
 };
 
+export type PostDocument = {
+  file: string;
+  title: string;
+};
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -160,26 +165,46 @@ export type BlogPost = {
   image?: string;
   pressRelease: boolean;
   photos: PostPhoto[];
+  documents: PostDocument[];
   content: string;
 };
+
+// Drops entries with no file (a half-filled CMS row) and falls back to the
+// file name when a title was left blank.
+function readDocuments(raw: unknown): PostDocument[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((d): d is { file: string; title?: string } => typeof d?.file === "string" && d.file !== "")
+    .map((d) => ({
+      file: d.file,
+      title: d.title?.trim() || decodeURIComponent(d.file.split("/").pop() ?? d.file),
+    }));
+}
 
 export function getAllBlogPosts(locale: Locale = "en"): BlogPost[] {
   // Photos are the same pictures in either language — only the captions differ.
   // So a translated post that hasn't listed its own photos borrows the English
   // ones, and adding photos once is enough to have them show on both versions.
+  // PDF documents work the same way.
+  const english = locale === "ta" ? readCollection("blog", "en") : [];
   const fallbackPhotos =
     locale === "ta"
       ? new Map(
-          readCollection("blog", "en").map((item) => [
+          english.map((item) => [
             item.slug,
             (item.data.photos as PostPhoto[] | undefined) ?? [],
           ])
         )
       : undefined;
+  const fallbackDocuments =
+    locale === "ta"
+      ? new Map(english.map((item) => [item.slug, readDocuments(item.data.documents)]))
+      : undefined;
 
   return readCollection("blog", locale)
     .map((item) => {
       const own = (item.data.photos as PostPhoto[] | undefined) ?? [];
+      const ownDocuments = readDocuments(item.data.documents);
       return {
         slug: item.slug,
         title: item.data.title as string,
@@ -188,6 +213,10 @@ export function getAllBlogPosts(locale: Locale = "en"): BlogPost[] {
         image: item.data.image as string | undefined,
         pressRelease: item.data.pressRelease === true,
         photos: own.length > 0 ? own : fallbackPhotos?.get(item.slug) ?? [],
+        documents:
+          ownDocuments.length > 0
+            ? ownDocuments
+            : fallbackDocuments?.get(item.slug) ?? [],
         content: item.content,
       };
     })

@@ -103,6 +103,14 @@ collections:
         fields:
           - { label: "Photo", name: "src", widget: "image" }
           - { label: "Caption (optional)", name: "caption", widget: "string", required: false }
+      - label: "Documents (PDF downloads shown at the end of the post)"
+        name: "documents"
+        widget: "list"
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "PDF file", name: "file", widget: "file" }
+          - { label: "Title", name: "title", widget: "string", hint: "What readers see, e.g. 'Full statement'." }
       - { label: "Body", name: "body", widget: "markdown" }
 
   - name: "learn-more"
@@ -212,6 +220,14 @@ collections:
         fields:
           - { label: "Photo", name: "src", widget: "image" }
           - { label: "Caption (optional)", name: "caption", widget: "string", required: false }
+      - label: "Documents (PDF downloads shown at the end of the post)"
+        name: "documents"
+        widget: "list"
+        required: false
+        summary: "{{fields.title}}"
+        fields:
+          - { label: "PDF file", name: "file", widget: "file" }
+          - { label: "Title", name: "title", widget: "string", hint: "What readers see, e.g. 'Full statement'." }
       - { label: "Body", name: "body", widget: "markdown" }
 
   - name: "learn-more_ta"

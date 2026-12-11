@@ -4,6 +4,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import MarkdownBody from "@/components/MarkdownBody";
 import PostGallery from "@/components/PostGallery";
+import PostDocuments from "@/components/PostDocuments";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/content";
 import { getLocale } from "@/lib/locale-server";
 import { formatPostDate } from "@/lib/format";
@@ -78,6 +79,12 @@ export default async function BlogPostPage({
       <div className="mt-8">
         <MarkdownBody content={post.content} />
       </div>
+
+      {post.documents.length > 0 && (
+        <div className="mt-12 border-t border-brand-900/10 pt-8">
+          <PostDocuments documents={post.documents} locale={locale} />
+        </div>
+      )}
     </article>
   );
 }
