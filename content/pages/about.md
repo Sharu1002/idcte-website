@@ -12,7 +12,9 @@ whyWeExist: Justice for the Tamil people has been delayed for more than seven
 ---
 ## Who We Are
 
-International Diplomatic Council of Tamil Eelam, also known as IDCTE, is a human rights organization registered in Copenhagen, Denmark, since August 2021. IDCTE was founded by a group of new-generation Eelam Tamil youths from Nordic and other European countries who were simply frustrated by the delayed justice for the people of Tamil Eelam.
+The International Diplomatic Council of Tamil Eelam (IDCTE) is a human rights organization registered in Copenhagen, Denmark, since August 2021. It was founded by a new generation of Eelam Tamils from the Nordic countries and across Europe, who refused to accept the continued delay of justice for the people of Tamil Eelam.
+
+We noted the gap between Eelam Tamils and European policymakers, and the need to fill it. Through consistent advocacy, we work to make our voices heard in parliaments and wherever policy is shaped regarding Sri Lanka and Eelam Tamils.
 
 ## Our Mission
 
