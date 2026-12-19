@@ -65,12 +65,17 @@ export function getMilestones(locale: Locale = "en"): Milestone[] {
   return readJson("milestones", locale).items as Milestone[];
 }
 
-export type AdvocacyReach = {
-  label: string;
+export type AboutPhoto = {
+  src: string;
+  alt: string;
+  altTa: string;
+  /** CSS object-position, so faces stay in frame when cropped. */
+  focus?: string;
 };
 
-export function getAdvocacyReach(locale: Locale = "en"): AdvocacyReach[] {
-  return readJson("advocacy-reach", locale).items as AdvocacyReach[];
+/** One list for both languages: the photos are shown without captions. */
+export function getAboutPhotos(): AboutPhoto[] {
+  return readJson("about-photos", "en").items as AboutPhoto[];
 }
 
 export type WaysToHelp = {

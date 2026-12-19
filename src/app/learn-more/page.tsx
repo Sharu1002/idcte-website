@@ -30,7 +30,13 @@ export default async function LearnMorePage() {
 
   return (
     <>
-      <PageHero title={c.title} subtitle={c.subtitle} />
+      <PageHero
+        title={c.title}
+        subtitle={c.subtitle}
+        image="/images/photos/learn-more-hero.webp"
+        // Framed high, so the lit memorial at the top of the photo stays in view.
+        imageClassName="object-[50%_10%]"
+      />
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <LearnMoreGrid topics={topics} locale={locale} />
       </section>

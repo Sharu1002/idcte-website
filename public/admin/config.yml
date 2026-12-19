@@ -327,25 +327,19 @@ collections:
               - { label: "Short Summary", name: "summary", widget: "text" }
               - { label: "Full Description", name: "body", widget: "text" }
 
-      - file: "content/advocacy-reach.json"
-        label: "Where We've Engaged (English)"
-        name: "advocacy-reach"
+      - file: "content/about-photos.json"
+        label: "About Page Sliding Photos"
+        name: "about-photos"
         fields:
-          - label: "Entries"
+          - label: "Photos"
             name: "items"
             widget: "list"
+            summary: "{{fields.alt}}"
             fields:
-              - { label: "Label", name: "label", widget: "string" }
-
-      - file: "content/advocacy-reach.ta.json"
-        label: "Where We've Engaged (Tamil)"
-        name: "advocacy-reach_ta"
-        fields:
-          - label: "Entries"
-            name: "items"
-            widget: "list"
-            fields:
-              - { label: "Label", name: "label", widget: "string" }
+              - { label: "Photo", name: "src", widget: "image" }
+              - { label: "Description for screen readers (English)", name: "alt", widget: "string", hint: "Not shown on the page." }
+              - { label: "Description for screen readers (Tamil)", name: "altTa", widget: "string", hint: "Not shown on the page." }
+              - { label: "Photo Focus", name: "focus", widget: "string", required: false, hint: "Which part stays visible when cropped, e.g. center 40%" }
 
       - file: "content/achievements.json"
         label: "Impact / Achievements (English)"

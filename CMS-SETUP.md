@@ -41,7 +41,7 @@ per language.
 | **News & Press (English)** | Statements, with an optional PDF attachment |
 | **Learn More (English)** | Background topics, reorderable via the Order field |
 | **பக்கங்கள் / வலைப்பதிவு / செய்தி / மேலும் அறிய** | The Tamil counterpart of each of the above |
-| **Site Settings** | Org info, email, address, socials, nav, the two pillars, achievements, ways to help, "Where We've Engaged", gallery captions, and Thuyilum Illam sites — each in both languages |
+| **Site Settings** | Org info, email, address, socials, nav, the two pillars, achievements, ways to help, the About page sliding photos, gallery captions, and Thuyilum Illam sites — each in both languages |
 
 ## How the two languages fit together
 

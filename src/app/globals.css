@@ -131,3 +131,38 @@ html[lang="ta"] .font-display {
 .prose-idcte em {
   color: var(--color-brand-700);
 }
+
+.photo-marquee {
+  overflow: hidden;
+}
+
+.photo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: photo-marquee 90s linear infinite;
+}
+
+.photo-marquee:hover .photo-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes photo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Without motion the row becomes one the reader scrolls by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .photo-marquee {
+    overflow-x: auto;
+  }
+
+  .photo-marquee-track {
+    animation: none;
+  }
+
+  .photo-marquee-track > [aria-hidden] {
+    display: none;
+  }
+}
