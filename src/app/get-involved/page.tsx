@@ -23,6 +23,10 @@ export default async function GetInvolvedPage() {
         title={page.data.heroTitle}
         subtitle={page.data.heroSubtitle}
         image={page.data.heroImage}
+        // Slightly taller and framed low, so the audience shows as well as the speaker.
+        heightClassName="h-[48vh] min-h-[340px] sm:h-[56vh] sm:min-h-[400px]"
+        imageClassName="object-[50%_70%]"
+        overlayClassName="bg-gradient-to-t from-black/75 via-black/10 to-black/20 sm:bg-gradient-to-tr sm:from-black/80 sm:via-black/15 sm:to-black/10"
       />
 
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">

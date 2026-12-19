@@ -4,10 +4,17 @@ export default function PageHero({
   title,
   subtitle,
   image,
+  heightClassName = "h-[46vh] min-h-[320px] sm:h-[52vh]",
+  imageClassName = "object-center",
+  overlayClassName = "bg-gradient-to-t from-black/85 via-black/10 to-black/55",
 }: {
   title: string;
   subtitle?: string;
   image?: string;
+  /** Override the photo's height, crop or shading when the default hides its subject. */
+  heightClassName?: string;
+  imageClassName?: string;
+  overlayClassName?: string;
 }) {
   if (!image) {
     return (
@@ -28,15 +35,15 @@ export default function PageHero({
   }
 
   return (
-    <section className="relative h-[46vh] min-h-[320px] w-full sm:h-[52vh]">
+    <section className={`relative w-full ${heightClassName}`}>
       <Image
         src={image}
         alt=""
         fill
         priority
-        className="photo-mono object-cover"
+        className={`photo-mono object-cover ${imageClassName}`}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/55" />
+      <div className={`absolute inset-0 ${overlayClassName}`} />
       <div className="absolute inset-0 flex items-end">
         <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 sm:pb-12 lg:px-8">
           <h1 className="max-w-3xl font-display text-4xl uppercase leading-[0.95] text-white sm:text-6xl">
