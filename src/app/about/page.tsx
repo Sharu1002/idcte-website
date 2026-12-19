@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
-import MarkdownBody from "@/components/MarkdownBody";
+import AboutSections, { AboutRow } from "@/components/AboutSections";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import PhotoMarquee from "@/components/PhotoMarquee";
 import { getPage, getAboutPhotos } from "@/lib/content";
 import { getLocale } from "@/lib/locale-server";
@@ -22,10 +24,18 @@ const copy = {
   },
 } as const;
 
+// The history teaser belongs directly before this section, which otherwise
+// jumps from 1948 to 2009. If the heading is renamed in the CMS the teaser
+// moves to the end of the body instead of disappearing.
+const FIGHTING_FOR = "## What We Are Fighting For";
+
 export default async function AboutPage() {
   const locale = await getLocale();
   const page = getPage("about", locale);
   const c = copy[locale];
+  const splitAt = page.content.indexOf(FIGHTING_FOR);
+  const before = splitAt === -1 ? page.content : page.content.slice(0, splitAt);
+  const after = splitAt === -1 ? "" : page.content.slice(splitAt);
 
   return (
     <>
@@ -35,18 +45,36 @@ export default async function AboutPage() {
         image={page.data.heroImage}
       />
 
-      <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
-        <MarkdownBody content={page.content} />
+      <AboutSections content={before} locale={locale} centerFirst />
 
-        <div className="mt-12 border-l-2 border-brand-500 py-1 pl-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wider text-brand-700">
-            {page.data.regTitle}
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            {page.data.regBody}
-          </p>
+      {page.data.historyTitle && (
+        <div className="mx-auto max-w-6xl sm:px-6 lg:px-8">
+          <Link
+            href="/learn-more/brief-history"
+            className="group grid gap-x-12 gap-y-4 bg-brand-900 px-4 py-10 transition-colors hover:bg-brand-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500 sm:p-10 lg:grid-cols-12 lg:py-12"
+          >
+            <h2 className="text-3xl uppercase leading-tight text-white text-balance sm:text-4xl lg:col-span-4">{page.data.historyTitle}</h2>
+            <div className="lg:col-span-8">
+              <p className="max-w-[38rem] text-lg leading-relaxed text-white/85">{page.data.historyTeaser}</p>
+              <span className="mt-6 inline-flex items-center gap-2 font-semibold text-brand-300">
+                {page.data.historyLink}
+                <ArrowRight className="size-5 shrink-0 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+          </Link>
         </div>
-      </section>
+      )}
+
+      {after && <AboutSections content={after} locale={locale} />}
+
+      <div className="pb-16 lg:pb-20">
+        <AboutRow>
+          <dl className="max-w-[42rem] border-t border-brand-900/15 pt-6 leading-relaxed">
+            <dt className="font-semibold text-brand-900">{page.data.regTitle}</dt>
+            <dd className="mt-1 text-slate-600">{page.data.regBody}</dd>
+          </dl>
+        </AboutRow>
+      </div>
 
       <section className="border-t border-brand-900/15 bg-brand-900 py-16">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">

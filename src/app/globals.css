@@ -46,6 +46,9 @@ body {
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display), Arial Narrow, sans-serif;
   letter-spacing: 0.01em;
+  /* Anton has one weight. Without this, browsers smear it to fake a bold.
+     Tamil headings use Noto Sans Tamil, whose real bold is unaffected. */
+  font-synthesis-weight: none;
 }
 
 html[lang="ta"] body {
