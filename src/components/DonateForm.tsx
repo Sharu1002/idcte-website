@@ -6,9 +6,26 @@ import { t, type Locale } from "@/lib/i18n";
 
 const PRESETS = [10, 25, 50, 100, 250];
 
+// Stripe's hosted customer portal. Donors enter their email and Stripe sends
+// them a login link. Public by design; it comes from the portal settings in
+// the Stripe Dashboard.
+const MANAGE_DONATION_URL = "https://billing.stripe.com/p/login/bJe4gAf7X1Zfbhzdoj9sk00";
+
+function ManageDonationLink({ locale }: { locale: Locale }) {
+  return (
+    <a
+      href={MANAGE_DONATION_URL}
+      className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-900"
+    >
+      {t(locale, "donate_manage_link")}
+    </a>
+  );
+}
+
 export default function DonateForm({ locale = "en" }: { locale?: Locale }) {
   const searchParams = useSearchParams();
   const status = searchParams.get("status");
+  const gaveMonthly = searchParams.get("frequency") === "monthly";
 
   const [frequency, setFrequency] = useState<"once" | "monthly">("monthly");
   const [amount, setAmount] = useState<number | null>(50);
@@ -54,7 +71,12 @@ export default function DonateForm({ locale = "en" }: { locale?: Locale }) {
     <div>
       {status === "success" && (
         <div className="mb-8 border-l-2 border-brand-500 bg-brand-50/60 p-5 text-sm text-brand-900">
-          {t(locale, "donate_success")}
+          <p>{t(locale, "donate_success")}</p>
+          {gaveMonthly && (
+            <p className="mt-2">
+              <ManageDonationLink locale={locale} />
+            </p>
+          )}
         </div>
       )}
       {status === "canceled" && (
@@ -137,6 +159,13 @@ export default function DonateForm({ locale = "en" }: { locale?: Locale }) {
           {t(locale, "donate_secure_note")}
         </p>
       </form>
+
+      <div className="mt-10 border-t border-brand-900/15 pt-6 leading-relaxed text-slate-600">
+        <p>{t(locale, "donate_manage_note")}</p>
+        <p className="mt-1">
+          <ManageDonationLink locale={locale} />
+        </p>
+      </div>
     </div>
   );
 }

@@ -60,6 +60,8 @@ const dictionary = {
     donate_once: "One-Time",
     donate_custom_amount: "Or enter a custom amount (EUR)",
     donate_redirecting: "Redirecting to secure checkout…",
+    donate_manage_note: "Already giving monthly? You can stop your donation at any time. To change the amount, cancel your current donation and start a new one.",
+    donate_manage_link: "Manage or cancel your monthly donation",
     donate_secure_note:
       "Payments are processed securely by Stripe. IDCTE never sees or stores your card details.",
     donate_success:
@@ -134,6 +136,8 @@ const dictionary = {
     donate_once: "ஒரு முறை",
     donate_custom_amount: "அல்லது ஒரு தொகையை உள்ளிடுங்கள் (யூரோ)",
     donate_redirecting: "பாதுகாப்பான கட்டண பக்கத்திற்கு அழைத்துச் செல்கிறோம்…",
+    donate_manage_note: "ஏற்கனவே மாதந்தோறும் நன்கொடை அளிக்கிறீர்களா? அதை எப்போது வேண்டுமானாலும் நிறுத்தலாம். தொகையை மாற்ற, தற்போதைய நன்கொடையை நிறுத்திவிட்டு புதிய ஒன்றைத் தொடங்குங்கள்.",
+    donate_manage_link: "உங்கள் மாதாந்திர நன்கொடையை நிர்வகிக்க அல்லது நிறுத்த",
     donate_secure_note:
       "பணம் செலுத்துதல் ஸ்ட்ரைப் மூலம் பாதுகாப்பாக செயலாக்கப்படுகிறது. IDCTE உங்கள் அட்டை விவரங்களைக் காணவோ சேமிக்கவோ செய்யாது.",
     donate_success:

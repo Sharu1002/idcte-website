@@ -34,11 +34,15 @@ details.
 
 ## Managing monthly donors
 
-Monthly gifts create a Stripe **subscription**. To let donors update or
-cancel their own monthly gift without emailing you, turn on the
-[Customer Portal](https://dashboard.stripe.com/settings/billing/portal) in
-the Stripe Dashboard — Stripe will email each donor a portal link
-automatically after their first payment.
+Monthly gifts create a Stripe **subscription**. Donors stop their own monthly
+gift through Stripe's customer portal, linked from the `/donate` page as
+"Manage or cancel your monthly donation". They enter the email they donated
+with, and Stripe emails them a login link.
+
+In the [portal settings](https://dashboard.stripe.com/settings/billing/portal),
+keep the login link active and allow customers to cancel subscriptions. If the
+login link ever changes, update `MANAGE_DONATION_URL` in
+`src/components/DonateForm.tsx`.
 
 All donations (one-time and recurring) show up in the Stripe Dashboard under
 Payments / Subscriptions — that's your donor and revenue record; this project

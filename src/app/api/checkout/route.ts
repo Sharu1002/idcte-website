@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
           },
         },
       ],
-      success_url: `${origin}/donate?status=success`,
+      success_url: `${origin}/donate?status=success&frequency=${frequency}`,
       cancel_url: `${origin}/donate?status=canceled`,
     });
 
