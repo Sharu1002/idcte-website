@@ -1,6 +1,6 @@
 ---
 lang: en
-title: IDCTE and TNPF meetis with Finland's Foreign Minister
+title: IDCTE and TNPF meeti with Finland's Foreign Minister
 date: 2022-10-12
 summary: >-
   Today we had the pleasure to meet with the Finland’s Foreign Minister Pekka
