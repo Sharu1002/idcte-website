@@ -32,7 +32,7 @@ A future in which the Tamil genocide is recognized, those responsible are held t
 
 ## What We Do
 
-We advocate, document and educate. We brief elected representatives, government officials and international bodies on the situation facing Eelam Tamils, and press them to act. We produce briefings on land grabs, Sinhalization, militarization and other ongoing concerns. We also mobilize young Eelam Tamils to learn more about our history, and reach out to non-Tamil audiences who have never heard it.
+We advocate, document and educate. We brief elected representatives, government officials and international bodies on the situation facing Eelam Tamils, and press them to act. In the EU, we call for Sri Lanka's GSP+ trade preferences to be suspended over its human rights violations and its failure to repeal the Prevention of Terrorism Act. We produce briefings on land grabs, Sinhalization, militarization and other ongoing concerns. We also mobilize young Eelam Tamils to learn more about our history, and reach out to non-Tamil audiences who have never heard it.
 
 ## What We Are Fighting For
 

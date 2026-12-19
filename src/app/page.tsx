@@ -2,17 +2,18 @@ import Hero from "@/components/Hero";
 import SectionHeading from "@/components/SectionHeading";
 import StatStrip from "@/components/StatStrip";
 import PillarFeatures from "@/components/PillarFeatures";
-import MeetingsMosaic from "@/components/MeetingsMosaic";
+import BlogCard from "@/components/BlogCard";
 import Button from "@/components/Button";
-import { getPage, getPillars, getGalleryPhotos } from "@/lib/content";
+import { getAllBlogPosts, getPage, getPillars } from "@/lib/content";
 import { getLocale } from "@/lib/locale-server";
+import { formatPostDate } from "@/lib/format";
 import { t } from "@/lib/i18n";
 
 export default async function HomePage() {
   const locale = await getLocale();
   const page = getPage("home", locale);
   const pillars = getPillars(locale);
-  const galleryPhotos = getGalleryPhotos(locale);
+  const latestPosts = getAllBlogPosts(locale).slice(0, 3);
 
   return (
     <>
@@ -52,9 +53,8 @@ export default async function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow={t(locale, "how_we_work")}
-          title={t(locale, "two_pillars_one_goal")}
-          subtitle={t(locale, "two_pillars_subtitle")}
+          title={t(locale, "how_we_work")}
+          subtitle={t(locale, "how_we_work_subtitle")}
         />
         <div className="mt-16">
           <PillarFeatures pillars={pillars} />
@@ -70,18 +70,24 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
-              eyebrow={t(locale, "on_the_ground")}
-              title={t(locale, "our_advocacy_in_field")}
+              eyebrow={t(locale, "from_the_team")}
+              title={t(locale, "latest_posts")}
               align="left"
             />
             <div className="lg:shrink-0">
-              <Button href="/gallery" variant="outline">
-                {t(locale, "view_full_gallery")}
+              <Button href="/blog" variant="outline">
+                {t(locale, "view_all_posts")}
               </Button>
             </div>
           </div>
-          <div className="mt-12">
-            <MeetingsMosaic photos={galleryPhotos} locale={locale} />
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {latestPosts.map((post) => (
+              <BlogCard
+                key={post.slug}
+                locale={locale}
+                post={{ ...post, published: formatPostDate(post.date, locale) }}
+              />
+            ))}
           </div>
         </div>
       </section>

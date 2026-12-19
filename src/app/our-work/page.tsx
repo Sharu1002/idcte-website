@@ -11,7 +11,7 @@ import { t } from "@/lib/i18n";
 export const metadata: Metadata = {
   title: "Our Work",
   description:
-    "IDCTE's work rests on two pillars: advocacy and knowledge mobilization.",
+    "IDCTE presses governments and international bodies to act, and teaches people about the history and rights of Eelam Tamils.",
 };
 
 export default async function OurWorkPage() {
@@ -51,6 +51,24 @@ export default async function OurWorkPage() {
           ))}
         </div>
       </section>
+
+      {page.data.gspTitle && (
+        <section className="bg-brand-50/60 py-20">
+          <div className="mx-auto max-w-[42rem] px-4 sm:px-6 lg:px-0">
+            <SectionHeading title={page.data.gspTitle} />
+            <div className="mt-10 text-lg">
+              <MarkdownBody content={page.data.gspBody ?? ""} />
+            </div>
+            {page.data.gspLinkUrl && page.data.gspLinkText && (
+              <div className="mt-9 text-center">
+                <Button href={page.data.gspLinkUrl} variant="outline">
+                  {page.data.gspLinkText}
+                </Button>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionHeading eyebrow={t(locale, "impact")} title={page.data.achievementsTitle} align="center" />

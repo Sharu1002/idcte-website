@@ -49,6 +49,10 @@ collections:
           - { label: "Hero Subtitle", name: "heroSubtitle", widget: "text" }
           - { label: "Hero Image", name: "heroImage", widget: "image" }
           - { label: "Achievements Section Title", name: "achievementsTitle", widget: "string" }
+          - { label: "GSP+ Section Title", name: "gspTitle", widget: "string", required: false, hint: "Leave blank to hide the GSP+ section." }
+          - { label: "GSP+ Section Text", name: "gspBody", widget: "markdown", required: false }
+          - { label: "GSP+ Link Text", name: "gspLinkText", widget: "string", required: false }
+          - { label: "GSP+ Link Address", name: "gspLinkUrl", widget: "string", required: false }
           - { label: "Body", name: "body", widget: "markdown" }
 
       - file: "content/pages/get-involved.md"
@@ -165,6 +169,10 @@ collections:
           - { label: "Hero Subtitle", name: "heroSubtitle", widget: "text" }
           - { label: "Hero Image", name: "heroImage", widget: "image" }
           - { label: "Achievements Section Title", name: "achievementsTitle", widget: "string" }
+          - { label: "GSP+ Section Title", name: "gspTitle", widget: "string", required: false, hint: "Leave blank to hide the GSP+ section." }
+          - { label: "GSP+ Section Text", name: "gspBody", widget: "markdown", required: false }
+          - { label: "GSP+ Link Text", name: "gspLinkText", widget: "string", required: false }
+          - { label: "GSP+ Link Address", name: "gspLinkUrl", widget: "string", required: false }
           - { label: "Body", name: "body", widget: "markdown" }
 
       - file: "content/pages/get-involved.ta.md"

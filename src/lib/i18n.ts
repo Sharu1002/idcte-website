@@ -11,6 +11,7 @@ const dictionary = {
     read_our_story: "Read Our Story",
     more_about_our_work: "More About Our Work",
     view_full_gallery: "View Full Gallery",
+    view_all_posts: "View All Posts",
     documents: "Documents",
     open_pdf: "Open PDF",
     opens_in_new_tab: "opens in a new tab",
@@ -30,9 +31,8 @@ const dictionary = {
     who_we_are: "Who We Are",
     how_we_work: "How We Work",
     on_the_ground: "On the Ground",
-    two_pillars_one_goal: "Two Pillars, One Goal",
-    two_pillars_subtitle:
-      "Advocacy and knowledge mobilization serve one goal: justice and accountability for the Tamil genocide, and self-determination for the Eelam Tamil nation.",
+    how_we_work_subtitle:
+      "We meet politicians and officials to press for justice and self-determination, and we teach people about the history of Eelam Tamils.",
     voice_can_make_difference: "Your Voice Can Make a Difference",
     cta_join_cause:
       "Join our cause and become part of the change for Tamileelam.",
@@ -87,6 +87,7 @@ const dictionary = {
     read_our_story: "எங்கள் வரலாற்றைப் படிக்க",
     more_about_our_work: "எங்கள் பணி பற்றி மேலும்",
     view_full_gallery: "முழு படத்தொகுப்பைக் காண",
+    view_all_posts: "அனைத்துப் பதிவுகளையும் காண",
     documents: "ஆவணங்கள்",
     open_pdf: "PDF ஐத் திறக்க",
     opens_in_new_tab: "புதிய தாவலில் திறக்கும்",
@@ -106,9 +107,8 @@ const dictionary = {
     who_we_are: "நாங்கள் யார்",
     how_we_work: "நாங்கள் பணியாற்றும் விதம்",
     on_the_ground: "களப் பணியில்",
-    two_pillars_one_goal: "இரு தூண்கள், ஒரே இலக்கு",
-    two_pillars_subtitle:
-      "IDCTE-இன் அனைத்துப் பணிகளும் வக்காலத்து மற்றும் அறிவு மேம்பாட்டின் கீழ் அமைகின்றன.",
+    how_we_work_subtitle:
+      "நீதிக்காகவும் சுயநிர்ணய உரிமைக்காகவும் அரசியல்வாதிகளையும் அதிகாரிகளையும் சந்தித்து வலியுறுத்துகிறோம். ஈழத் தமிழரின் வரலாற்றை மக்களுக்குக் கற்பிக்கிறோம்.",
     voice_can_make_difference: "உங்கள் குரல் மாற்றத்தை உருவாக்க முடியும்",
     cta_join_cause:
       "எங்கள் இயக்கத்தில் இணைந்து தமிழீழத்திற்கான மாற்றத்தின் ஒரு பகுதியாக இருங்கள்.",

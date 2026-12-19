@@ -24,8 +24,9 @@ export default function SectionHeading({
           {eyebrow}
         </p>
       )}
+      {/* Tamil words are longer and its vowel signs need taller lines than Anton. */}
       <h2
-        className={`font-display text-4xl uppercase leading-[0.95] sm:text-5xl ${
+        className={`font-display text-4xl uppercase leading-[0.95] sm:text-5xl [html[lang=ta]_&]:text-3xl [html[lang=ta]_&]:leading-snug sm:[html[lang=ta]_&]:text-4xl ${
           light ? "text-white" : "text-brand-900"
         }`}
       >
